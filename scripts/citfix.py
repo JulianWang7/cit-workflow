@@ -32,6 +32,8 @@ from citfix import find_run_for_bug, load_state, run_pipeline  # noqa: E402
 from citfix.cli_parse import CitfixCommand, parse_citfix_tokens  # noqa: E402
 from citfix.paths import UNASSIGNED_PROJECT, load_pipeline_config, read_product_from_run  # noqa: E402
 from citfix.project_batch import run_project_batch  # noqa: E402
+from citfix.npi.batch import run_npi_batch  # noqa: E402
+from citfix.npi.handoff_build import continue_npi_build  # noqa: E402
 
 
 def _formal_for_state(paths, state):
@@ -413,6 +415,91 @@ def _run_bugs_serial(cmd) -> int:
     return worst
 
 
+def _run_npi(cmd) -> int:
+    alias = cmd.project_alias or ""
+    if getattr(cmd, "continue_build", False):
+        try:
+            state = continue_npi_build(
+                project_alias=alias,
+                enable_auto_test=bool(getattr(cmd, "enable_auto_test", False)),
+                force_new=bool(cmd.new),
+                resume=bool(cmd.resume),
+                device_serial=cmd.device_serial,
+            )
+        except Exception as e:  # noqa: BLE001
+            print(f"NPI continue-build failed: {e}", file=sys.stderr)
+            return 1
+        print(f"batch_id:           {state.get('batch_id')}")
+        print(f"product:            {state.get('product_name')}")
+        print(f"build_run_id:       {state.get('build_run_id')}")
+        print(f"synthetic_bug_id:   {state.get('synthetic_bug_id')}")
+        print(f"formal_build_run:   {state.get('formal_build_run')}")
+        print(f"auto_test_allowed:  {state.get('auto_test_allowed')}")
+        print(f"workflow_status:    {state.get('workflow_status')}")
+        stats = state.get("stats") or {}
+        print(
+            f"test_plan:          auto={stats.get('auto')} "
+            f"human={stats.get('human')} verify_mode={stats.get('verify_mode')}"
+        )
+        pipe = state.get("pipeline") or {}
+        if pipe:
+            print(f"current_stage:      {pipe.get('current_stage')}")
+            print(f"entry_mode:         {pipe.get('entry_mode')}")
+        if not state.get("auto_test_allowed"):
+            print(
+                f"\nOK — NPI→09–12 handoff seeded (gate closed). "
+                f"Open: /citfix npi {alias} --continue-build --enable-auto-test"
+            )
+            return 0
+        if (state.get("workflow_status") or "") == "blocked":
+            bid = state.get("synthetic_bug_id")
+            print(f"\nBlocked at agent stage — resume: /citfix {bid} --resume")
+            return 2
+        print("\nOK — NPI build pipeline advanced")
+        return 0
+
+    try:
+        # Optional ZenTao fetch for --from-bug when payload not embedded
+        bug_payload = None
+        if cmd.from_bug_id:
+            try:
+                from bugflow.core.zentao import get_bug  # type: ignore
+
+                bug_payload = get_bug(int(cmd.from_bug_id))
+            except Exception as exc:  # noqa: BLE001 — keep CLI usable offline
+                print(f"WARN: zentao fetch failed ({exc}); writing needs_zentao_fetch gap stub")
+                bug_payload = None
+        state = run_npi_batch(
+            project_alias=alias,
+            excel_path=cmd.excel_path,
+            from_bug_id=cmd.from_bug_id,
+            resume=bool(cmd.resume and not cmd.new),
+            dry_run=bool(cmd.dry_run),
+            new=bool(cmd.new),
+            bug_payload=bug_payload,
+        )
+    except Exception as e:  # noqa: BLE001
+        print(f"NPI batch failed: {e}", file=sys.stderr)
+        return 1
+
+    print(f"batch_id:      {state.get('batch_id')}")
+    print(f"product:       {state.get('product_name')}")
+    print(f"cit_lineage:   {state.get('cit_lineage')}")
+    print(f"batch_status:  {state.get('batch_status')}")
+    print(f"formal:        {state.get('formal_run_dir')}")
+    print(f"auto_test_allowed: {((state.get('gates') or {}).get('auto_test_allowed'))}")
+    for sid, rec in (state.get("stages") or {}).items():
+        print(f"  {sid}: {(rec or {}).get('status')}")
+    if state.get("batch_status") == "blocked":
+        return 2
+    if cmd.dry_run:
+        print("\nOK — NPI dry-run (N1–N3 structured evidence only; auto-test gate closed)")
+        return 0
+    print(f"\nNext: Agent load cit-npi-map / cit-npi-approve; /citfix npi {alias} --resume")
+    print(f"After N4: /citfix npi {alias} --continue-build [--enable-auto-test]")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(argv if argv is not None else sys.argv[1:])
     try:
@@ -427,11 +514,17 @@ def main(argv: list[str] | None = None) -> int:
             "  python scripts/citfix.py 81097 --debug\n"
             "  python scripts/citfix.py project slb783\n"
             "  python scripts/citfix.py project slb783 --device SERIAL --dry-run\n"
-            "  python scripts/citfix.py project slb783 --fixture fixtures/project_discover",
+            "  python scripts/citfix.py project slb783 --fixture fixtures/project_discover\n"
+            "  python scripts/citfix.py npi srm6690d C:\\path\\req.xlsx --dry-run\n"
+            "  python scripts/citfix.py npi srm6690d --from-bug 98133\n"
+            "  python scripts/citfix.py npi slb783 --continue-build\n"
+            "  python scripts/citfix.py npi slb783 --continue-build --enable-auto-test",
             file=sys.stderr,
         )
         return 1
 
+    if cmd.kind == "npi":
+        return _run_npi(cmd)
     if cmd.kind == "project":
         return _run_project(cmd)
     if cmd.kind == "diff":

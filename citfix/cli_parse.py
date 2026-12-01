@@ -12,7 +12,7 @@ from typing import Sequence
 class CitfixCommand:
     """Normalized citfix invocation."""
 
-    kind: str  # "bug" | "bugs" | "project" | "diff"
+    kind: str  # "bug" | "bugs" | "project" | "diff" | "npi"
     bug_id: str | None = None
     bug_ids: tuple[str, ...] = field(default_factory=tuple)
     project_alias: str | None = None
@@ -26,10 +26,15 @@ class CitfixCommand:
     fixture: str | None = None
     claim_only: bool = False
     as_json: bool = False
+    excel_path: str | None = None
+    from_bug_id: str | None = None
+    continue_build: bool = False
+    enable_auto_test: bool = False
     raw: str = ""
 
 
 _PROJECT_RE = re.compile(r"^project$", re.IGNORECASE)
+_NPI_RE = re.compile(r"^npi$", re.IGNORECASE)
 _DIFF_RE = re.compile(r"^(diff|show-diff|show_diff)$", re.IGNORECASE)
 _BUG_ID_RE = re.compile(r"^\d+$")
 
@@ -58,9 +63,12 @@ def parse_citfix_tokens(tokens: Sequence[str], *, raw: str = "") -> CitfixComman
     claim_only = False
     as_json = False
     want_diff = False
+    continue_build = False
+    enable_auto_test = False
     run_id: str | None = None
     device: str | None = None
     fixture: str | None = None
+    from_bug_id: str | None = None
     positional: list[str] = []
 
     i = 0
@@ -83,6 +91,10 @@ def parse_citfix_tokens(tokens: Sequence[str], *, raw: str = "") -> CitfixComman
             want_diff = True
         elif low == "--json":
             as_json = True
+        elif low in ("--continue-build", "--continue_build"):
+            continue_build = True
+        elif low in ("--enable-auto-test", "--enable_auto_test"):
+            enable_auto_test = True
         elif low == "--run-id":
             run_id, i = _flag_value(parts, i)
         elif low.startswith("--run-id="):
@@ -95,6 +107,14 @@ def parse_citfix_tokens(tokens: Sequence[str], *, raw: str = "") -> CitfixComman
             fixture, i = _flag_value(parts, i)
         elif low.startswith("--fixture="):
             fixture = t.split("=", 1)[1] or None
+        elif low == "--from-bug":
+            from_bug_id, i = _flag_value(parts, i)
+        elif low.startswith("--from-bug="):
+            from_bug_id = t.split("=", 1)[1] or None
+        elif low == "--excel":
+            raise ValueError(
+                "Obsolete flag --excel. Use: /citfix npi <alias> <xlsx_path>"
+            )
         elif t.startswith("-"):
             raise ValueError(f"Unknown flag: {t}")
         else:
@@ -104,7 +124,58 @@ def parse_citfix_tokens(tokens: Sequence[str], *, raw: str = "") -> CitfixComman
     if not positional:
         raise ValueError(
             "Usage: /citfix <bug_id> [moreIds…] | /citfix diff <ids> | "
-            "/citfix project <alias>"
+            "/citfix project <alias> | /citfix npi <alias> <xlsx>|--from-bug <id>"
+        )
+
+    if _NPI_RE.match(positional[0]):
+        if len(positional) < 2 or not str(positional[1]).strip():
+            raise ValueError(
+                "Usage: /citfix npi <alias> <xlsx_path> | "
+                "/citfix npi <alias> --from-bug <id> | "
+                "/citfix npi <alias> --continue-build [--enable-auto-test]"
+            )
+        alias = str(positional[1]).strip()
+        excel_path: str | None = None
+        if len(positional) >= 3:
+            excel_path = str(positional[2]).strip().strip('"')
+        if len(positional) > 3:
+            raise ValueError(
+                f"Unexpected args after npi path: {positional[3:]}. "
+                "Flags: --resume --dry-run --new --from-bug <id> "
+                "--continue-build --enable-auto-test"
+            )
+        if from_bug_id and excel_path:
+            raise ValueError("Use either <xlsx_path> or --from-bug <id>, not both")
+        if continue_build and (excel_path or from_bug_id):
+            raise ValueError(
+                "--continue-build uses the latest approved NPI batch; "
+                "do not pass <xlsx> or --from-bug"
+            )
+        if enable_auto_test and not continue_build:
+            raise ValueError("--enable-auto-test requires --continue-build")
+        if not from_bug_id and not excel_path and not resume and not continue_build:
+            raise ValueError(
+                "Usage: /citfix npi <alias> <xlsx_path> | "
+                "/citfix npi <alias> --from-bug <id> | /citfix npi <alias> --resume | "
+                "/citfix npi <alias> --continue-build [--enable-auto-test]"
+            )
+        if from_bug_id and not _BUG_ID_RE.match(str(from_bug_id)):
+            raise ValueError(f"--from-bug expects numeric bug id, got {from_bug_id!r}")
+        return CitfixCommand(
+            kind="npi",
+            project_alias=alias,
+            excel_path=excel_path,
+            from_bug_id=str(from_bug_id) if from_bug_id else None,
+            resume=resume,
+            status=status,
+            new=new,
+            dry_run=dry_run,
+            debug=debug,
+            as_json=as_json,
+            device_serial=device,
+            continue_build=continue_build,
+            enable_auto_test=enable_auto_test,
+            raw=raw or " ".join(tokens),
         )
 
     if _PROJECT_RE.match(positional[0]):
@@ -197,7 +268,8 @@ def parse_citfix_tokens(tokens: Sequence[str], *, raw: str = "") -> CitfixComman
         )
 
     raise ValueError(
-        f"Expected bug id(s) or 'project <alias>' or 'diff <ids>', got {positional!r}"
+        f"Expected bug id(s) or 'project <alias>' or 'npi <alias> <xlsx>' "
+        f"or 'diff <ids>', got {positional!r}"
     )
 
 

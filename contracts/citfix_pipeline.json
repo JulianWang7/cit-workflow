@@ -37,6 +37,22 @@
       ],
       "force_verify_auto": true,
       "serial": true
+    },
+    "citfix_npi_build": {
+      "description": "NPI approved_plan → shared 09–12 (seeded 06/08; skip ZenTao/analyze/modify). Gate: auto_test_allowed via --enable-auto-test",
+      "skip_stages": [
+        "01_req_parse",
+        "02_bug_task_extract",
+        "03_zentao_fetch",
+        "04_result_normalize",
+        "05_cursor_handoff",
+        "06_context_snapshot",
+        "06b_plan_bank",
+        "07_analysis",
+        "08_changes"
+      ],
+      "force_verify_auto": false,
+      "npi_handoff": true
     }
   },
   "paths": {

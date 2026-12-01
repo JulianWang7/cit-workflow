@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "pipeline_id": "citfix_npi",
+  "trigger": "/citfix npi <alias> <xlsx_path> | /citfix npi <alias> --from-bug <id> | /citfix npi <alias> --continue-build [--enable-auto-test]",
+  "description": "NPI CIT requirement-table intake: normalize Excel → select → map configs → approve → handoff to shared 09–12. Gap-fill via ZenTao missing-item bugs.",
+  "authority": "code",
+  "entry_modes": {
+    "citfix_npi": {
+      "description": "Excel path positional (no --excel). Supports --resume --dry-run --new",
+      "auto_test_gate": "closed until N1/N2 structured evidence ready and N4 approved"
+    },
+    "citfix_npi_gap_bug": {
+      "description": "--from-bug <id> without xlsx; proposes missing item then map/approve"
+    },
+    "citfix_npi_build": {
+      "description": "--continue-build after N4: seed 06/08 + test_plan, link shared Bug stages 09–12 (contracts/citfix_pipeline.json entry_mode citfix_npi_build)",
+      "auto_test_gate": "remains false until --enable-auto-test; then run_pipeline from 09"
+    }
+  },
+  "cit_lineage_policy": "Default cit3 for most projects. Use cit4 only when cit3 cannot cover the item or needs APK customization.",
+  "gates": {
+    "require_judge_and_required_before_run": true,
+    "no_runtime_guessing": true,
+    "structured_evidence_before_auto_test": true,
+    "auto_test_allowed_default": false
+  },
+  "stages": [
+    {
+      "id": "n1_ingest",
+      "dir": "n1_ingest",
+      "title": "Excel normalize → npi_items.json",
+      "executor": "auto",
+      "skills": [{"name": "cit-npi-ingest", "path": ".cursor/skills/cit-npi-ingest/SKILL.md"}],
+      "required_outputs": ["npi_items.json"],
+      "marker": "NPI_ITEMS_READY"
+    },
+    {
+      "id": "n2_select",
+      "dir": "n2_select",
+      "title": "Select required=yes items",
+      "executor": "auto",
+      "required_outputs": ["selected_items.json"],
+      "marker": "NPI_SELECTED"
+    },
+    {
+      "id": "n3_map",
+      "dir": "n3_map",
+      "title": "Map items to XML/YAML configs (1..N files per item)",
+      "executor": "auto+agent",
+      "skills": [{"name": "cit-npi-map", "path": ".cursor/skills/cit-npi-map/SKILL.md"}],
+      "required_outputs": ["mapping_draft.json"],
+      "marker": "NPI_MAPPING_DRAFT"
+    },
+    {
+      "id": "n4_approve",
+      "dir": "n4_approve",
+      "title": "Human/Agent approve plan",
+      "executor": "agent",
+      "skills": [{"name": "cit-npi-approve", "path": ".cursor/skills/cit-npi-approve/SKILL.md"}],
+      "required_outputs": ["approved_plan.json"],
+      "marker": "NPI_PLAN_APPROVED"
+    },
+    {
+      "id": "n5_build_handoff",
+      "dir": "n5_build_handoff",
+      "title": "Handoff to shared 09–12 (config seed + test_plan)",
+      "executor": "auto",
+      "skills": [],
+      "required_outputs": ["build_handoff.json"],
+      "marker": "NPI_BUILD_HANDOFF",
+      "next": "citfix_pipeline entry_mode=citfix_npi_build (09_jenkins_build…12_cit_test)"
+    },
+    {
+      "id": "n8_gap_from_bug",
+      "dir": "n8_gap_from_bug",
+      "title": "Missing item from ZenTao bug",
+      "executor": "auto+agent",
+      "skills": [{"name": "cit-npi-gap", "path": ".cursor/skills/cit-npi-gap/SKILL.md"}],
+      "required_outputs": ["gap_item.json"],
+      "marker": "NPI_GAP_FROM_BUG"
+    }
+  ]
+}
