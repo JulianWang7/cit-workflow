@@ -60,6 +60,8 @@ NPI 说明：`docs/citfix-npi.md`
 /citfix npi srm6690d C:\path\CIT需求.xlsx --dry-run
 /citfix npi srm6690d --resume
 /citfix npi srm6690d --from-bug 98133
+/citfix npi slb783 --continue-build
+/citfix npi slb783 --continue-build --enable-auto-test
 ```
 
 | 输入 | 动作 |
@@ -76,6 +78,8 @@ NPI 说明：`docs/citfix-npi.md`
 | `--dry-run` | project：只发现并写 01/02；**npi**：只写 N1–N3 结构化证据，不开全自动测试 |
 | `/citfix npi <alias> <xlsx>` | NPI 需求表入口（位置参数路径，**无** `--excel`）；契约 `contracts/citfix_npi_pipeline.json` |
 | `/citfix npi <alias> --from-bug <id>` | N8：禅道「缺少测项」类 Bug → 补全测项草案 |
+| `/citfix npi <alias> --continue-build` | N4 定型后 → 共享 09–12 handoff（预置 06/08 + test_plan；门禁默认关） |
+| `--enable-auto-test` | 仅与 `--continue-build` 联用：打开 `auto_test_allowed` 并跑 `citfix_npi_build` |
 
 `project` 关键字大小写不敏感；`<alias>` 与禅道产品名做关键词模糊匹配（如 `slb783` → `SLB783 - Android14`）。
 

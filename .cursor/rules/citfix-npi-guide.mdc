@@ -1,0 +1,29 @@
+---
+description: "/citfix npi — NPI CIT 测试需求表入口（Excel 路径 / --from-bug）"
+globs: ""
+alwaysApply: false
+---
+
+# /citfix npi — NPI 需求表入口
+
+用户输入 **`/citfix npi <alias> <xlsx路径>`** 时：
+
+1. 加载 `.cursor/skills/cit-npi-ingest`（及后续 `cit-npi-map` / `cit-npi-approve`）
+2. **不要**使用 `--excel`；xlsx 为位置参数
+3. 支持 `--resume` / `--dry-run` / `--new` / `--from-bug <id>` / `--continue-build` / `--enable-auto-test`
+4. 「判断方式」「是否需要测试」必须在启动前已确定；执行期禁止猜测
+5. 默认 `cit_lineage=cit3`；仅无法覆盖时升 cit4
+6. **全自动测试前门禁**：N1/N2 结构化证据未就绪且未定型前，`auto_test_allowed=false`；N4 后须 `--continue-build --enable-auto-test` 才开测
+
+## 解析
+
+| 输入 | 含义 |
+|------|------|
+| `/citfix npi srm6690d C:\path\req.xlsx` | 归一化并跑 N1–N3 |
+| `/citfix npi srm6690d C:\path\req.xlsx --dry-run` | 只产结构化证据 |
+| `/citfix npi srm6690d --resume` | 续跑最新 NPI batch |
+| `/citfix npi srm6690d --from-bug 98133` | N8 缺失测项补全 |
+| `/citfix npi slb783 --continue-build` | N4→09–12 handoff（门禁仍关） |
+| `/citfix npi slb783 --continue-build --enable-auto-test` | 开门禁并进入共享 09+ |
+
+契约：`contracts/citfix_npi_pipeline.json`；共享段：`citfix_pipeline.json` `citfix_npi_build`
