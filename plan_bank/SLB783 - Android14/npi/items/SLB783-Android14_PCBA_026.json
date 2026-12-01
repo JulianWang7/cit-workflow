@@ -1,0 +1,65 @@
+{
+  "item_id": "SLB783-Android14:PCBA:026",
+  "name": "NTC温度测试",
+  "seq": 26,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.NTCTemperatureActivity"
+  ],
+  "activity_class": "NTCTemperatureActivity",
+  "xml_keys": [
+    "NTCTemperatureActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "71",
+      "keys": [
+        "NTCTemperatureActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "auto",
+  "verify_mode_candidate": "auto",
+  "cit_flag_candidate": "auto",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "NTCTemperatureActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "71",
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.NTCTemperatureActivity",
+        "com.cit.activitiy.pcba.NTCTemperatureActivity",
+        "com.cit.activitiy.sensor.NTCTemperatureActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "软件自动判断；CIT3 类 NTCTemperatureActivity（来源 cit_pcba_auto_test_config.xml）检测到有效结果则自动通过，否则需人工点失败继续。",
+  "note": "NTCTemperatureActivity cmd=71"
+}

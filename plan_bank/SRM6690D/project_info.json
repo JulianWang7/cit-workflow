@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "project_name": "SRM6690D",
+  "code_root": "",
+  "cit_source_root": "",
+  "cit_lineage": "cit3",
+  "cit_apk_policy": "prebuilt_cit3",
+  "cit_config_paths": [
+    "vendor/meig/apps/cit/etc/"
+  ],
+  "compile_framework": "scripts/compile",
+  "device_serial": "",
+  "server": "",
+  "notes": "NPI scaffold — fill code_root/server/device_serial before map enrichment"
+}

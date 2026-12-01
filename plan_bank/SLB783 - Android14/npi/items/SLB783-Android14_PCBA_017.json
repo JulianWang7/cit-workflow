@@ -1,0 +1,65 @@
+{
+  "item_id": "SLB783-Android14:PCBA:017",
+  "name": "UART测试",
+  "seq": 17,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.UartActivity"
+  ],
+  "activity_class": "UartActivity",
+  "xml_keys": [
+    "UartActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "810",
+      "keys": [
+        "UartActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "auto",
+  "verify_mode_candidate": "auto",
+  "cit_flag_candidate": "auto",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "UartActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "810",
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.UartActivity",
+        "com.cit.activitiy.pcba.UartActivity",
+        "com.cit.activitiy.sensor.UartActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "软件自动判断；CIT3 类 UartActivity（来源 cit_pcba_auto_test_config.xml）检测到有效结果则自动通过，否则需人工点失败继续。",
+  "note": "UartActivity cmd=810"
+}

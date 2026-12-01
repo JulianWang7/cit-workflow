@@ -1,0 +1,65 @@
+{
+  "item_id": "SLB783-Android14:PCBA:009",
+  "name": "PPS测试",
+  "seq": 9,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.PPSActivity"
+  ],
+  "activity_class": "PPSActivity",
+  "xml_keys": [
+    "PPSActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "67",
+      "keys": [
+        "PPSActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "auto",
+  "verify_mode_candidate": "auto",
+  "cit_flag_candidate": "auto",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "PPSActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "67",
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.PPSActivity",
+        "com.cit.activitiy.pcba.PPSActivity",
+        "com.cit.activitiy.sensor.PPSActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "软件自动判断；CIT3 类 PPSActivity（来源 cit_pcba_auto_test_config.xml）检测到有效结果则自动通过，否则需人工点失败继续。",
+  "note": "PPSActivity cmd=67"
+}

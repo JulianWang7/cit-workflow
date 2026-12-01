@@ -1,0 +1,178 @@
+{
+  "item_id": "SLB783-Android14:PCBA:014",
+  "name": "录音测试",
+  "seq": 14,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.RecordActivity"
+  ],
+  "activity_class": "RecordActivity",
+  "xml_keys": [
+    "RecordActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_config.xml",
+    "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "800",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_signal_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_signal_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "smt_keypad_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "smt_keypad_single_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "keypad_power_board_config",
+      "cmd_id": "",
+      "keys": [
+        "RecordActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "manual",
+  "verify_mode_candidate": "human",
+  "cit_flag_candidate": "manual",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "RecordActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "800",
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_signal_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_signal_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "smt_keypad_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "smt_keypad_single_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "keypad_power_board_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.RecordActivity",
+        "com.cit.activitiy.pcba.RecordActivity",
+        "com.cit.activitiy.sensor.RecordActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "人工操作，观察界面与外设反馈；CIT3 类 RecordActivity（来源 cit_pcba_auto_test_config.xml）符合要求点击测试通过，否则点击失败按钮继续下一项。",
+  "note": "RecordActivity cmd=800"
+}

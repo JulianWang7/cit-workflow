@@ -1,0 +1,129 @@
+{
+  "item_id": "SLB783-Android14:PCBA:047",
+  "name": "马达测试",
+  "seq": 47,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.VibratorActivity"
+  ],
+  "activity_class": "VibratorActivity",
+  "xml_keys": [
+    "VibratorActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_config",
+      "cmd_id": "",
+      "keys": [
+        "VibratorActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_signal_config",
+      "cmd_id": "",
+      "keys": [
+        "VibratorActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_config",
+      "cmd_id": "",
+      "keys": [
+        "VibratorActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_signal_config",
+      "cmd_id": "",
+      "keys": [
+        "VibratorActivity"
+      ],
+      "action": "ensure_enabled"
+    },
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "runin_config",
+      "cmd_id": "",
+      "keys": [
+        "VibratorActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "manual",
+  "verify_mode_candidate": "human",
+  "cit_flag_candidate": "manual",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "VibratorActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pcba_signal_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "pre_function_signal_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_config.xml",
+      "section": "runin_config",
+      "cmd_id": null,
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.VibratorActivity",
+        "com.cit.activitiy.pcba.VibratorActivity",
+        "com.cit.activitiy.sensor.VibratorActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "人工操作，观察界面与外设反馈；CIT3 类 VibratorActivity（来源 cit_config.xml#pcba_config）符合要求点击测试通过，否则点击失败按钮继续下一项。",
+  "note": "VibratorActivity"
+}

@@ -1,0 +1,65 @@
+{
+  "item_id": "SLB783-Android14:PCBA:023",
+  "name": "摄像头1扫码测试",
+  "seq": 23,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.Camera1ScanActivity"
+  ],
+  "activity_class": "Camera1ScanActivity",
+  "xml_keys": [
+    "Camera1ScanActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "19",
+      "keys": [
+        "Camera1ScanActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "manual",
+  "verify_mode_candidate": "human",
+  "cit_flag_candidate": "manual",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "Camera1ScanActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "19",
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.Camera1ScanActivity",
+        "com.cit.activitiy.pcba.Camera1ScanActivity",
+        "com.cit.activitiy.sensor.Camera1ScanActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "人工操作，观察界面与外设反馈；CIT3 类 Camera1ScanActivity（来源 cit_pcba_auto_test_config.xml）符合要求点击测试通过，否则点击失败按钮继续下一项。",
+  "note": "Camera1ScanActivity cmd=19"
+}

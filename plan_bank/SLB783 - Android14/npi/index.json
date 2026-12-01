@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "item_id": "SLB783-Android14:PCBA:001",
+      "name": "系统信息测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_001.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:002",
+      "name": "SIM卡1测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_002.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:003",
+      "name": "eSIM卡测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_003.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:004",
+      "name": "T卡热插拔测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_004.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:005",
+      "name": "蓝牙测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_005.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:006",
+      "name": "WiFi测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_006.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:008",
+      "name": "MCU1测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_008.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:009",
+      "name": "PPS测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_009.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:010",
+      "name": "IMU测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_010.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:011",
+      "name": "加速度计测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_011.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:013",
+      "name": "MCU版本测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_013.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:014",
+      "name": "录音测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_014.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:015",
+      "name": "喇叭测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_015.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:016",
+      "name": "按键测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_016.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:017",
+      "name": "UART测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_017.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:018",
+      "name": "风扇测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_018.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:019",
+      "name": "USB3.0测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_019.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:020",
+      "name": "前摄像头版本测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_020.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:021",
+      "name": "后摄像头版本测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_021.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:022",
+      "name": "前摄像头SN测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_022.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:023",
+      "name": "摄像头1扫码测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_023.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:024",
+      "name": "摄像头2扫码测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_024.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:025",
+      "name": "LED测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_025.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:026",
+      "name": "NTC温度测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_026.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:027",
+      "name": "USB OTG测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_027.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:028",
+      "name": "网络测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_028.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:029",
+      "name": "信号测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_029.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:030",
+      "name": "系统信息测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_030.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:031",
+      "name": "重力传感器测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_031.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:032",
+      "name": "重力传感器2测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_032.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:033",
+      "name": "指南针测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_033.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:034",
+      "name": "光感测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_034.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:035",
+      "name": "近距离传感器测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_035.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:036",
+      "name": "陀螺仪测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_036.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:037",
+      "name": "听筒测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_037.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:038",
+      "name": "主副MIC回环测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_038.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:039",
+      "name": "背光测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_039.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:040",
+      "name": "电池指示灯测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_040.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:041",
+      "name": "RGB灯1测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_041.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:042",
+      "name": "RGB灯2测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_042.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:043",
+      "name": "按键背光测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_043.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:044",
+      "name": "按键灯测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_044.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:045",
+      "name": "闪光灯测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_045.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:046",
+      "name": "后摄像头测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_046.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:047",
+      "name": "马达测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_047.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:048",
+      "name": "NFC测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_048.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:049",
+      "name": "耳机MIC测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_049.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:050",
+      "name": "UHF测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_050.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:051",
+      "name": "充电测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_051.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:053",
+      "name": "底座充电测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_053.json"
+    },
+    {
+      "item_id": "SLB783-Android14:PCBA:054",
+      "name": "扫码配置测试",
+      "station": "PCBA",
+      "status": "approved",
+      "path": "items/SLB783-Android14_PCBA_054.json"
+    }
+  ]
+}

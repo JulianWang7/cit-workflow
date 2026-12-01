@@ -1,0 +1,65 @@
+{
+  "item_id": "SLB783-Android14:PCBA:002",
+  "name": "SIM卡1测试",
+  "seq": 2,
+  "station": "PCBA",
+  "cit_lineage": "cit3",
+  "impl_classes": [
+    "com.cit.activitiy.base.Sim1CardActivity"
+  ],
+  "activity_class": "Sim1CardActivity",
+  "xml_keys": [
+    "Sim1CardActivity"
+  ],
+  "config_paths": [
+    "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml"
+  ],
+  "config_file_bindings": [
+    {
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "3",
+      "keys": [
+        "Sim1CardActivity"
+      ],
+      "action": "ensure_enabled"
+    }
+  ],
+  "flag": "auto",
+  "verify_mode_candidate": "auto",
+  "cit_flag_candidate": "auto",
+  "confidence": 0.92,
+  "needs_human_design": false,
+  "evidence": [
+    {
+      "type": "excel_note",
+      "class": "Sim1CardActivity"
+    },
+    {
+      "type": "plan_bank",
+      "cit_lineage": "cit3",
+      "config_dir": "vendor/meig/apps/cit/etc"
+    },
+    {
+      "type": "xml_config",
+      "path": "vendor/meig/apps/cit/etc/cit_pcba_auto_test_config.xml",
+      "section": "pcba_auto_test_config",
+      "cmd_id": "3",
+      "server": "110"
+    },
+    {
+      "type": "java_candidates",
+      "cit_source_root": "/home2/wanglingqi/Workspace/MeiGLink/cit3.0",
+      "classes": [
+        "com.cit.activitiy.base.Sim1CardActivity",
+        "com.cit.activitiy.pcba.Sim1CardActivity",
+        "com.cit.activitiy.sensor.Sim1CardActivity"
+      ],
+      "note": "package uses upstream spelling activitiy"
+    }
+  ],
+  "reason": "xml_evidence",
+  "required": "yes",
+  "criteria": "软件自动判断；CIT3 类 Sim1CardActivity（来源 cit_pcba_auto_test_config.xml）检测到有效结果则自动通过，否则需人工点失败继续。",
+  "note": "Sim1CardActivity cmd=3"
+}
