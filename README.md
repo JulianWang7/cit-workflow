@@ -106,14 +106,15 @@ runs_work/projects/SLB783 - Android14/batches/CIT-BATCH-YYYYMMDD-SLB783/
 
 ### 1.2 阶段速览与入口
 
-| 阶段 | Skill / Handler | `/citfix <id>` | `/citfix project <alias>` |
-|------|-----------------|----------------|---------------------------|
-| 01_req_parse | auto + `cit-req-parse` | **skip** | 跑：`my_bugs` → `candidate_rows.json` |
-| 02_bug_task_extract | auto + `cit-bug-extract` | **skip** | 跑：门禁过滤 → `bug_ids.json` 队列 |
-| 03–06b | auto（context / plan_bank） | 跑 | 每个子 bug run 跑 |
-| 07–14 | agent + 各 `cit-*` | 跑 | 子 run **串行**；强制 `verify_mode=auto` |
+| 阶段 | Skill / Handler | `/citfix <id>` | `/citfix project <alias>` | `/citfix npi …` |
+|------|-----------------|----------------|---------------------------|------------------|
+| 01_req_parse | auto + `cit-req-parse` | **skip** | 跑：`my_bugs` → `candidate_rows.json` | — |
+| 02_bug_task_extract | auto + `cit-bug-extract` | **skip** | 跑：门禁过滤 → `bug_ids.json` 队列 | — |
+| 03–06b | auto（context / plan_bank） | 跑 | 每个子 bug run 跑 | — |
+| 07–14 | agent + 各 `cit-*` | 跑 | 子 run **串行**；强制 `verify_mode=auto` | — |
+| N1–N4 / N8 | `cit-npi-*` + `citfix/npi/` | — | — | NPI 导入 / 缺项补全（见 §3.2） |
 
-子 bug run 的 `entry_mode=citfix_project`：仍 skip 01/02（清单已在 batch 侧完成）。
+子 bug run 的 `entry_mode=citfix_project`：仍 skip 01/02（清单已在 batch 侧完成）。各命令逐步流程见 **§3.2「命令流程速览」**。
 
 ---
 
@@ -293,11 +294,73 @@ cursor-agent --workspace D:\Workspace\cit-workflow "/citfix 81097 --resume"
 - 同项目内 **禁止并发**；跨项目并行请多开 Cursor CLI，并绑定不同 `device_serial` / 代码树。
 - 单 Bug 路径仍会从禅道详情自动识别所属产品。
 
+#### NPI 需求表
+
+| 命令 | 作用 | 适用场景 |
+|------|------|----------|
+| `/citfix npi <alias> <xlsx>` | 读 Excel → 结构化测项 → 映射草案 → 人工定型（N1–N4） | NPI 导入主路径 |
+| `/citfix npi <alias> <xlsx> --dry-run` | 只落 N1–N3 结构化证据，不开全自动测试 | 导入预览 / 门禁核对 |
+| `/citfix npi <alias> --from-bug <id>` | 禅道「缺少测项」类 Bug → 补全草案（N8） | 测项缺口回灌 |
+| `/citfix npi <alias> --resume` | 续跑该 alias 最新 NPI batch | 卡在 N3/N4 后继续 |
+| `/citfix npi <alias> --new` | 新建 NPI run，忽略旧 checkpoint | 重开导入 |
+| `/citfix npi <alias> --continue-build` | N4→共享 09–12 handoff（预置 06/08；门禁仍关） | ISS-001 接线 |
+| `/citfix npi <alias> --continue-build --enable-auto-test` | 开门禁并以 `citfix_npi_build` 进 09+ | 定型后开测 |
+
+细则：`docs/citfix-npi.md`；契约：`contracts/citfix_npi_pipeline.json`。
+
+#### 命令流程速览
+
+每条入口「实际走哪一段」如下（精炼；细节仍以上表与契约为准）。
+
+**单 Bug**
+
+| 命令 | 流程 |
+|------|------|
+| `/citfix <bug_id>` | 定位未完成 run 或新建 → **跳过 01/02** → auto **03–06b**（禅道/归一化/handoff/上下文/plan_bank）→ Agent **07–14**（分析→改码审查→编译→制品→烧录→验证→门禁→闭环） |
+| `/citfix <id1> <id2>…` | 对每个 id **串行**走上述单 Bug 流；遇 blocked/失败即停 |
+| `/citfix <bug_id> --resume` | 读 `workflow_state` + `CHECKPOINT` → 从 `current_stage` 续跑（auto 段可脚本同步；07+ 仍靠 Agent） |
+| `/citfix <bug_id> --new` | 强制新 `run_id`，自 **00** 起按单 Bug 主流重跑 |
+| `/citfix <bug_id> --status` | **只读**打印各阶段状态，不推进 |
+| `/citfix <bug_id> --debug` | **只读**打印正式/中间路径、checkpoint、关键产物是否存在 |
+| `/citfix <bug_id> --run-id …` | 定点某一 run，再叠加上述 flag 的同一流程 |
+| `/citfix diff <ids>` | **不进流水线**：只读 commit / 文件列表 / diff 摘要 |
+
+**项目批处理**
+
+| 命令 | 流程 |
+|------|------|
+| `/citfix project <alias>` | **01** `my_bugs`→候选 → **02** 过滤入队 → 对队列 **串行** 开子 run（`entry_mode=citfix_project`，仍 skip 01/02，**强制 `verify_mode=auto`**）→ 每子 run **03–14** |
+| `… --device <SN>` | 同上，batch 写入覆盖 `device_serial` 后再串行 |
+| `… --dry-run` | 仅 **01→02** + `batch_state`，**停在开跑前**（不启 03–14） |
+| `… --fixture <dir>` | 用本地 fixture 替代禅道列表，走完整 **01→02** 后停（默认同 dry 发现） |
+| `… --fixture … --claim-only` | **01→02** 后串行写 `claim.json` / 认领 run，**不跑 03+** |
+| `… --resume` | 续该 alias 最新 batch：从当前队列下标继续子 Bug / 卡点 |
+| `… --status` / `--debug` | **只读** batch 队列与路径 |
+| `… --new` | 重新 **01→02** 发现并新建 batch，再按是否带 dry-run/正式执行分流 |
+
+**NPI**
+
+| 命令 | 流程 |
+|------|------|
+| `/citfix npi <alias> <xlsx>` | **N1** Excel 归一化 → **N2** 选型/门禁字段 → Agent **N3** 映射草案 → **N4** 人工定型；未定型前不得跳进全自动测试 |
+| `… --dry-run` | 落 **N1–N3** 结构化证据后停，不开全自动测试 |
+| `… --from-bug <id>` | **N8**：禅道缺项 Bug → 补全测项草案（可再并入 NPI 批） |
+| `… --continue-build` | N4 后 handoff 到共享 09–12（门禁默认关） |
+| `… --continue-build --enable-auto-test` | 打开 `auto_test_allowed` 并跑 `citfix_npi_build` |
+| `… --resume` / `--new` | 续跑或新建 NPI batch（阶段真源见 `citfix_npi_pipeline.json`） |
+
+**引擎 CLI**（`scripts/citfix.py`，参数与上同形）
+
+| 命令 | 流程 |
+|------|------|
+| `python scripts/citfix.py <bug_id> [--resume]` | 同步/执行 **auto 段（约 00、03–06b）** 并校验 agent 产物是否存在；**不**调用 `cit-analyze` 等 skill |
+| `… project …` / `… npi …` | 与斜杠同形的发现 / NPI batch 编排；07+ 与 N3/N4 Agent 段仍须 `/citfix` 会话推进 |
+
 #### `--dry-run` 与 `--debug`（勿混用）
 
 | Flag | 会做什么 | 不会做什么 | 典型用途 |
 |------|----------|------------|----------|
-| **`--dry-run`**（仅 project） | 调禅道 `my_bugs`、跑 01/02、落盘 `candidate_rows.json` / `bug_ids.json` / `batch_state.json`，打印将要串行的队列 | **不**对任一 bug 启动 03–14（不编译、不烧录、不改码） | 业务预览：今晚会跑哪些单？过滤是否过严？产品别名是否匹配？ |
+| **`--dry-run`**（project / npi） | project：调禅道、跑 01/02、落盘队列；npi：落 N1–N3 结构化证据 | **不**启 bug 03–14；**不**开 NPI 全自动测试 | 业务预览：队列对不对 / 导入证据齐不齐 |
 | **`--debug`** | 打印正式/中间路径、checkpoint、关键 JSON 是否存在 | 不推进阶段（单 bug）；project 侧等同只读查看 batch | 排障对路径、确认卡点 |
 | **`--status`** | 只读打印阶段/队列状态 | 不写发现产物、不跑流水线 | 进度查看 |
 
@@ -324,9 +387,11 @@ cursor-agent --workspace D:\Workspace\cit-workflow "/citfix 81097 --resume"
 .\.venv\Scripts\python.exe scripts\citfix.py 81097 --debug
 .\.venv\Scripts\python.exe scripts\citfix.py project slb783 --dry-run
 .\.venv\Scripts\python.exe scripts\citfix.py project slb783 --device SERIAL
+.\.venv\Scripts\python.exe scripts\citfix.py npi srm6690d C:\path\req.xlsx --dry-run
+.\.venv\Scripts\python.exe scripts\citfix.py npi srm6690d --from-bug 98133
 ```
 
-`scripts/citfix.py` 同步约 00、03–06b 的 auto 段并校验 agent 产物是否存在；**不会**自行调用 `cit-analyze` 等 skill。07+ 仍由 Agent 按 `/citfix` 协议推进。
+`scripts/citfix.py` 同步约 00、03–06b 的 auto 段（及 project/NPI 的确定性 batch 段）并校验 agent 产物是否存在；**不会**自行调用 `cit-analyze` / `cit-npi-map` 等 skill。07+ 与 N3/N4 仍由 Agent 按 `/citfix` 协议推进。流程对照见 §3.2「命令流程速览」。
 
 ### 3.4 人工调试（debug）接口
 
@@ -378,6 +443,7 @@ cursor-agent --workspace D:\Workspace\cit-workflow "/citfix 81097 --resume"
 
 | 文档 | 用途 |
 |------|------|
+| `docs/citfix-npi.md` | `/citfix npi` 需求表接入 |
 | `docs/citfix-stage-gates.md` | **现行**阶段门禁契约 |
 | `docs/citfix-workflow.md` | `/citfix` 入口速览 |
 | `docs/citfix-skill-design.md` | Skill 设计 |

@@ -5,6 +5,17 @@
 > 对齐：android-bugfix-flow `batch_solve` / `batch_state_query` / `zentao_update_bug`  
 > 契约文件：`contracts/citfix_batch_api.json`
 
+## 0. 搁置：多设备多开 cursor-cli 并行解 Bug
+
+| 项 | 说明 |
+|----|------|
+| 状态 | **已搁置**（2026-09-07） |
+| 范围 | 多设备同时绑定、多开 `cursor-agent` 并行跑多个 `/citfix {bug_id}`、以及本文件批量并行调度增强 |
+| 现行替代 | `/citfix project` **串行**队列（`citfix/project_batch.py`，`serial=True`）；单 bug `/citfix` |
+| 原因 | 性价比低：设备互斥（ADB/刷机）、会话/MCP 状态隔离、失败编排复杂度高；主路径串行已覆盖日常吞吐 |
+| 恢复条件 | （1）明确多机并行 SLA 与设备租约方案；（2）串行成为可量化瓶颈；（3）`batch_api` 从 stub 升级且有集成测试 |
+| 跟踪 | 知识库 `EXP-CIT-019` ISS-003（`knowledge-base/topics/cit/cit-automation-pipeline/`） |
+
 ## 1. 现状对照（bugfix）
 
 | 能力 | bugfix 现状 | 结论 |
